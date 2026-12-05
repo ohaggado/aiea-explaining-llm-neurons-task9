@@ -21,7 +21,9 @@ spec:
           args:
             - |
               set -e
-              cd /data/task9/src/*/
+              ls -R /data/task9/src | head -20
+              cd "$(dirname "$(find /data/task9/src -name train_and_save.py | head -1)")"
+              echo "Working in $(pwd)" && ls
               pip install -q numpy pandas scipy scikit-learn tqdm pyparsing
               M=/data/task9/compexp/nli/models/bowman_snli
               mkdir -p $M

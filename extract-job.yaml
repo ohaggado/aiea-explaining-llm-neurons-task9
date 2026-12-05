@@ -26,6 +26,9 @@ spec:
               echo "Downloading repo..."
               rm -rf src && mkdir src
               python -c "import urllib.request, tarfile, io; tarfile.open(fileobj=io.BytesIO(urllib.request.urlopen('https://github.com/ohaggado/aiea-explaining-llm-neurons-task9/archive/HEAD.tar.gz').read())).extractall('src')"
+              ls -R /data/task9/src | head -20
+              cd "$(dirname "$(find /data/task9/src -name train_and_save.py | head -1)")"
+              echo "Working in $(pwd)" && ls
               pip install -q -r requirements.txt
               if [ ! -d /data/task9/compexp ]; then
                 python -c "import urllib.request, tarfile, io; tarfile.open(fileobj=io.BytesIO(urllib.request.urlopen('https://github.com/jayelm/compexp/archive/HEAD.tar.gz').read())).extractall('/data/task9/cx_tmp')"
