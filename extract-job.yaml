@@ -26,14 +26,17 @@ spec:
               echo "Downloading repo..."
               rm -rf src && mkdir src
               python -c "import urllib.request, tarfile, io; tarfile.open(fileobj=io.BytesIO(urllib.request.urlopen('https://github.com/ohaggado/aiea-explaining-llm-neurons-task9/archive/HEAD.tar.gz').read())).extractall('src')"
-              ls -R /data/task9/src | head -20
               cd "$(dirname "$(find /data/task9/src -name train_and_save.py | head -1)")"
               echo "Working in $(pwd)" && ls
               pip install -q -r requirements.txt
-              if [ ! -d /data/task9/compexp ]; then
+              if [ ! -f /data/task9/compexp/nli/code/analyze.py ]; then
+                echo "Downloading compexp..."
+                rm -rf /data/task9/compexp /data/task9/cx_tmp
                 python -c "import urllib.request, tarfile, io; tarfile.open(fileobj=io.BytesIO(urllib.request.urlopen('https://github.com/jayelm/compexp/archive/HEAD.tar.gz').read())).extractall('/data/task9/cx_tmp')"
-                mv /data/task9/cx_tmp/* /data/task9/compexp && rm -rf /data/task9/cx_tmp
+                mv /data/task9/cx_tmp/compexp-* /data/task9/compexp
+                rm -rf /data/task9/cx_tmp
               fi
+              ls /data/task9/compexp/nli/code
               python patch_compexp.py /data/task9/compexp
               nvidia-smi
               python train_and_save.py --train_size 20000
