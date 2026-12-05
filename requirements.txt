@@ -1,0 +1,11 @@
+torch>=2.6
+transformers>=4.56
+peft
+datasets
+accelerate
+pandas
+numpy
+scipy
+scikit-learn
+tqdm
+pyparsing

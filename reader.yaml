@@ -1,0 +1,20 @@
+# Small pod for copying results off the PVC with kubectl cp
+apiVersion: v1
+kind: Pod
+metadata:
+  name: ohaggado-reader
+spec:
+  containers:
+    - name: reader
+      image: ubuntu:22.04
+      command: ["sleep", "3600"]
+      resources:
+        requests: {cpu: "1", memory: 1Gi}
+        limits:   {cpu: "1", memory: 1Gi}
+      volumeMounts:
+        - name: data
+          mountPath: /data
+  volumes:
+    - name: data
+      persistentVolumeClaim:
+        claimName: ohaggado-task2

@@ -1,0 +1,43 @@
+# Job 2 (CPU): compositional explanations for 30 Qwen units, plus 30 Bowman units
+# with the same top-5% threshold for a fair comparison.
+# Output on the PVC: /data/task9/results/qwen/ and /data/task9/results/bowman_alpha0.05/
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: ohaggado-task9-explain
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: explain
+          image: pytorch/pytorch:2.6.0-cuda12.4-cudnn9-runtime
+          workingDir: /data
+          env:
+            - name: PYTHONUNBUFFERED
+              value: "1"
+          command: ["/bin/bash", "-c"]
+          args:
+            - |
+              set -e
+              cd /data/task9/src/*/
+              pip install -q numpy pandas scipy scikit-learn tqdm pyparsing
+              M=/data/task9/compexp/nli/models/bowman_snli
+              mkdir -p $M
+              if [ ! -f $M/6.pth ]; then
+                cp /data/compexp/nli/models/bowman_snli/6.pth $M/6.pth 2>/dev/null || \
+                python -c "import urllib.request; urllib.request.urlretrieve('http://downloads.cs.stanford.edu/nlp/data/muj/bowman_snli/6.pth', '$M/6.pth')"
+              fi
+              python run_compexp.py --which qwen --n_units 30 --out /data/task9/results/qwen
+              python run_compexp.py --which bowman --alpha 0.05 --n_units 30 --out /data/task9/results/bowman_alpha0.05
+          resources:
+            requests: {cpu: "8", memory: 32Gi}
+            limits:   {cpu: "8", memory: 32Gi}
+          volumeMounts:
+            - name: data
+              mountPath: /data
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: ohaggado-task2

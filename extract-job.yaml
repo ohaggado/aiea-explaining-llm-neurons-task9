@@ -1,0 +1,48 @@
+# Job 1 (GPU): re-train + save the Task 8 model, then record its neuron activations.
+# Output on the PVC: /data/task9/qwen-snli-merged/ and /data/task9/acts/
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: ohaggado-task9-extract
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: extract
+          image: pytorch/pytorch:2.6.0-cuda12.4-cudnn9-runtime
+          workingDir: /data
+          env:
+            - name: HF_HOME
+              value: /data/hf_cache
+            - name: PYTHONUNBUFFERED
+              value: "1"
+          command: ["/bin/bash", "-c"]
+          args:
+            - |
+              set -e
+              mkdir -p /data/task9 && cd /data/task9
+              echo "Downloading repo..."
+              rm -rf src && mkdir src
+              python -c "import urllib.request, tarfile, io; tarfile.open(fileobj=io.BytesIO(urllib.request.urlopen('https://github.com/ohaggado/aiea-llm-neurons-task9/archive/HEAD.tar.gz').read())).extractall('src')"
+              cd src/*/
+              pip install -q -r requirements.txt
+              if [ ! -d /data/task9/compexp ]; then
+                python -c "import urllib.request, tarfile, io; tarfile.open(fileobj=io.BytesIO(urllib.request.urlopen('https://github.com/jayelm/compexp/archive/HEAD.tar.gz').read())).extractall('/data/task9/cx_tmp')"
+                mv /data/task9/cx_tmp/* /data/task9/compexp && rm -rf /data/task9/cx_tmp
+              fi
+              python patch_compexp.py /data/task9/compexp
+              nvidia-smi
+              python train_and_save.py --train_size 20000
+              python extract_acts.py
+          resources:
+            requests: {nvidia.com/gpu: 1, cpu: "4", memory: 24Gi}
+            limits:   {nvidia.com/gpu: 1, cpu: "4", memory: 24Gi}
+          volumeMounts:
+            - name: data
+              mountPath: /data
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: ohaggado-task2
