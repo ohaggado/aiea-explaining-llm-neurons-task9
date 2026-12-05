@@ -25,8 +25,7 @@ spec:
               mkdir -p /data/task9 && cd /data/task9
               echo "Downloading repo..."
               rm -rf src && mkdir src
-              python -c "import urllib.request, tarfile, io; tarfile.open(fileobj=io.BytesIO(urllib.request.urlopen('https://github.com/ohaggado/aiea-llm-neurons-task9/archive/HEAD.tar.gz').read())).extractall('src')"
-              cd src/*/
+              python -c "import urllib.request, tarfile, io; tarfile.open(fileobj=io.BytesIO(urllib.request.urlopen('https://github.com/ohaggado/aiea-explaining-llm-neurons-task9/archive/HEAD.tar.gz').read())).extractall('src')"
               pip install -q -r requirements.txt
               if [ ! -d /data/task9/compexp ]; then
                 python -c "import urllib.request, tarfile, io; tarfile.open(fileobj=io.BytesIO(urllib.request.urlopen('https://github.com/jayelm/compexp/archive/HEAD.tar.gz').read())).extractall('/data/task9/cx_tmp')"
