@@ -1,0 +1,598 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Report</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+    <script src="https://code.jquery.com/jquery-3.4.1.slim.min.js" integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
+<style>
+.currentsort {
+  background-color: black;
+  font-weight: bold;
+}
+.sort-up::after {
+  content: " - (up)";
+}
+.sort-down::after {
+  content: " - (down)";
+}
+.sentence {
+    line-height: 3em;
+}
+.neuron:hover {
+    background-color: yellow;
+}
+.unit {
+    margin-top: 1em;
+    margin-bottom: 1em;
+}
+.card-deck-b {
+    padding-left: 1em;
+    paddding-right: 1em;
+}
+.word {
+    margin-right: 10px;
+    position: relative;
+}
+.contradiction {
+    color: darkred;
+    font-weight: bold;
+}
+.entailment {
+    color: darkgreen;
+    font-weight: bold;
+}
+.neutral {
+    font-weight: bold;
+}
+.word::before {
+    position: absolute;
+    top: 0.3em;
+    left: 0;
+    content: attr(data-tag);
+    text-align: center;
+    color: #aaa;
+    font-size: 0.8em;
+}
+.tooltip-inner {
+    background: none;
+    color: #212529;
+    text-align: left;
+}
+.fname {
+    font-weight: bold;
+}
+.correct {
+    background-color: rgba(0, 255, 0, 0.1);
+}
+.incorrect {
+    background-color: rgba(255, 0, 0, 0.1);
+}
+.neuron {
+    margin-right: 10px;
+    cursor: pointer;
+}
+.sentence {
+    background: none;
+}
+.cm-section {
+    margin-top: 5px;
+}
+</style>
+</head>
+
+<body>
+<nav class="navbar navbar-light justify-content-center mt-4">
+    <form class="form-inline">
+        <button type="button" class="btn btn-primary btn-sm mr-3 sortby currentsort sort-up" data-sortby="unit">Unit</button>
+        <button type="button" class="btn btn-primary btn-sm mr-3 sortby" data-sortby="iou">IoU</button>
+        <button type="button" class="btn btn-primary btn-sm mr-3 sortby" data-sortby="label">Label</button>
+        <button type="button" class="btn btn-primary btn-sm mr-3 sortby" data-sortby="category">Category</button>
+        <button type="button" class="btn btn-primary btn-sm mr-3 sortby" data-sortby="correct">Correct</button>
+        <button type="button" class="btn btn-primary btn-sm mr-3 sortby" data-sortby="entail">Entailment</button>
+        <button type="button" class="btn btn-primary btn-sm mr-3 sortby" data-sortby="neutral">Neutral</button>
+        <button type="button" class="btn btn-primary btn-sm mr-3 sortby" data-sortby="contradiction">Contradiction</button>
+        <button type="button" class="btn btn-primary btn-sm mr-3 sortby" data-sortby="snli-entropy">Entropy</button>
+    </form>
+</nav>
+<div class="card-deck-b">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="card unit" data-unit="565" data-iou="0.115" data-label="((((hyp:tok:cafe OR pre:tok:grass) OR hyp:tok:video) AND (NOT oth:overlap:overlap75)) OR hyp:tok:bathtub)" data-category="((((hyp OR pre) OR hyp) AND (NOT oth)) OR hyp)" data-entail="-0.12915237247943878" data-neutral="-0.05042920634150505" data-contra="0.039631687104701996" data-snli-entropy="1.0649809292493586">
+  <div class="card-body">
+    <h5 class="card-title">Unit 565 ((((hyp:tok:cafe OR pre:tok:grass) OR hyp:tok:video) AND (NOT oth:overlap:overlap75)) OR hyp:tok:bathtub)</h5>
+    <h6 class="card-subtitle mb-2 text-muted"><span class='category text-muted'>((((hyp OR pre) OR hyp) AND (NOT oth)) OR hyp)</span> IoU: 0.115 Entail: <span class='word' data-act='-1.292'>-0.129</span> Neutral: <span class='word' data-act='-0.504'>-0.050</span> Contra: <span class='word' data-act='0.396'>0.040</span></h6>
+    
+<div class="accordion mb-2" id="a565-accordion">
+  <div class="card">
+    <div class="card-header" id="a565-0-header">
+      <h2 class="mb-0">
+        <button class="btn btn-link" type="button" data-toggle="collapse" data-target="#a565-0">
+        Highest Act (SNLI)
+        </button>
+      </h2>
+    </div>
+
+    <div id="a565-0" class="collapse" data-parent="#a565-accordion">
+      <div class="card-body">
+          <ul class='list-group list-group-flush'><li class='sentence list-group-item'><div class='pair'><div class='pre'><strong>Premise:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>brown</span><span class='word' data-act='0'>dog</span><span class='word' data-act='0'>carries</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>long</span><span class='word' data-act='0'>stick</span><span class='word' data-act='0'>on</span><span class='word' data-act='0'>the</span><span class='word' data-act='0'>green</span><span class='word' data-act='0'>grass</span><span class='word' data-act='0'>.</span></div><div class='hyp'><strong>Hypothesis:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>cat</span><span class='word' data-act='0'>claws</span><span class='word' data-act='0'>at</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>toy</span><span class='word' data-act='0'>.</span></div><div class='pairinfo'><span class='act'><strong>ACT</strong> <span class='word' data-act='1.41'>14.07</span></span> <strong>GT</strong> <span class='word contradiction'>contradiction</span> <strong>PRED</strong> <span class='word contradiction'>contradiction</span></div></div></li><li class='sentence list-group-item'><div class='pair'><div class='pre'><strong>Premise:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>girl</span><span class='word' data-act='0'>in</span><span class='word' data-act='0'>black</span><span class='word' data-act='0'>shorts</span><span class='word' data-act='0'>pushing</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>bike</span><span class='word' data-act='0'>down</span><span class='word' data-act='0'>the</span><span class='word' data-act='0'>street</span><span class='word' data-act='0'>.</span></div><div class='hyp'><strong>Hypothesis:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>female</span><span class='word' data-act='0'>in</span><span class='word' data-act='0'>dark</span><span class='word' data-act='0'>shorts</span><span class='word' data-act='0'>is</span><span class='word' data-act='0'>taking</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>nap</span><span class='word' data-act='0'>at</span><span class='word' data-act='0'>her</span><span class='word' data-act='0'>UNK</span><span class='word' data-act='0'>house</span><span class='word' data-act='0'>.</span></div><div class='pairinfo'><span class='act'><strong>ACT</strong> <span class='word' data-act='1.37'>13.66</span></span> <strong>GT</strong> <span class='word contradiction'>contradiction</span> <strong>PRED</strong> <span class='word contradiction'>contradiction</span></div></div></li><li class='sentence list-group-item'><div class='pair'><div class='pre'><strong>Premise:</strong> <span class='word' data-act='0'>two</span><span class='word' data-act='0'>children</span><span class='word' data-act='0'>throw</span><span class='word' data-act='0'>dead</span><span class='word' data-act='0'>leaves</span><span class='word' data-act='0'>into</span><span class='word' data-act='0'>the</span><span class='word' data-act='0'>air</span><span class='word' data-act='0'>around</span><span class='word' data-act='0'>them</span><span class='word' data-act='0'>.</span></div><div class='hyp'><strong>Hypothesis:</strong> <span class='word' data-act='0'>the</span><span class='word' data-act='0'>banana</span><span class='word' data-act='0'>fell</span><span class='word' data-act='0'>off</span><span class='word' data-act='0'>of</span><span class='word' data-act='0'>the</span><span class='word' data-act='0'>tree</span><span class='word' data-act='0'>.</span></div><div class='pairinfo'><span class='act'><strong>ACT</strong> <span class='word' data-act='1.31'>13.09</span></span> <strong>GT</strong> <span class='word contradiction'>contradiction</span> <strong>PRED</strong> <span class='word contradiction'>contradiction</span></div></div></li><li class='sentence list-group-item'><div class='pair'><div class='pre'><strong>Premise:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>brown</span><span class='word' data-act='0'>dog</span><span class='word' data-act='0'>with</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>blue</span><span class='word' data-act='0'>muzzle</span><span class='word' data-act='0'>is</span><span class='word' data-act='0'>running</span><span class='word' data-act='0'>on</span><span class='word' data-act='0'>green</span><span class='word' data-act='0'>grass</span><span class='word' data-act='0'>.</span></div><div class='hyp'><strong>Hypothesis:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>mean</span><span class='word' data-act='0'>dog</span><span class='word' data-act='0'>is</span><span class='word' data-act='0'>wearing</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>muzzle</span><span class='word' data-act='0'>to</span><span class='word' data-act='0'>keep</span><span class='word' data-act='0'>it</span><span class='word' data-act='0'>from</span><span class='word' data-act='0'>attacking</span><span class='word' data-act='0'>cats</span><span class='word' data-act='0'>.</span></div><div class='pairinfo'><span class='act'><strong>ACT</strong> <span class='word' data-act='1.29'>12.89</span></span> <strong>GT</strong> <span class='word neutral'>neutral</span> <strong>PRED</strong> <span class='word contradiction'>contradiction</span></div></div></li><li class='sentence list-group-item'><div class='pair'><div class='pre'><strong>Premise:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>person</span><span class='word' data-act='0'>is</span><span class='word' data-act='0'>riding</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>colorful</span><span class='word' data-act='0'>dirt</span><span class='word' data-act='0'>bike</span><span class='word' data-act='0'>on</span><span class='word' data-act='0'>dirt</span><span class='word' data-act='0'>hills</span><span class='word' data-act='0'>.</span></div><div class='hyp'><strong>Hypothesis:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>boy</span><span class='word' data-act='0'>plays</span><span class='word' data-act='0'>with</span><span class='word' data-act='0'>his</span><span class='word' data-act='0'>remote</span><span class='word' data-act='0'>control</span><span class='word' data-act='0'>car</span><span class='word' data-act='0'>in</span><span class='word' data-act='0'>his</span><span class='word' data-act='0'>living</span><span class='word' data-act='0'>room</span><span class='word' data-act='0'>.</span></div><div class='pairinfo'><span class='act'><strong>ACT</strong> <span class='word' data-act='1.26'>12.64</span></span> <strong>GT</strong> <span class='word contradiction'>contradiction</span> <strong>PRED</strong> <span class='word contradiction'>contradiction</span></div></div></li></ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" id="a565-1-header">
+      <h2 class="mb-0">
+        <button class="btn btn-link" type="button" data-toggle="collapse" data-target="#a565-1">
+        Other examples of mask (SNLI)
+        </button>
+      </h2>
+    </div>
+
+    <div id="a565-1" class="collapse" data-parent="#a565-accordion">
+      <div class="card-body">
+          <ul class='list-group list-group-flush'><li class='sentence list-group-item'><div class='pair'><div class='pre'><strong>Premise:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>man</span><span class='word' data-act='0'>selling</span><span class='word' data-act='0'>donuts</span><span class='word' data-act='0'>to</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>customer</span><span class='word' data-act='0'>during</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>world</span><span class='word' data-act='0'>exhibition</span><span class='word' data-act='0'>event</span><span class='word' data-act='0'>held</span><span class='word' data-act='0'>in</span><span class='word' data-act='0'>the</span><span class='word' data-act='0'>city</span><span class='word' data-act='0'>of</span><span class='word' data-act='0'>angeles</span></div><div class='hyp'><strong>Hypothesis:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>woman</span><span class='word' data-act='0'>drinks</span><span class='word' data-act='0'>her</span><span class='word' data-act='0'>coffee</span><span class='word' data-act='0'>in</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>small</span><span class='word' data-act='0'>cafe</span><span class='word' data-act='0'>.</span></div><div class='pairinfo'><span class='act'><strong>ACT</strong> <span class='word' data-act='-1.00'>0.00</span></span> <strong>GT</strong> <span class='word contradiction'>contradiction</span> <strong>PRED</strong> <span class='word contradiction'>contradiction</span></div></div></li><li class='sentence list-group-item'><div class='pair'><div class='pre'><strong>Premise:</strong> <span class='word' data-act='0'>under</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>blue</span><span class='word' data-act='0'>sky</span><span class='word' data-act='0'>with</span><span class='word' data-act='0'>white</span><span class='word' data-act='0'>clouds</span><span class='word' data-act='0'>,</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>child</span><span class='word' data-act='0'>reaches</span><span class='word' data-act='0'>up</span><span class='word' data-act='0'>to</span><span class='word' data-act='0'>touch</span><span class='word' data-act='0'>the</span><span class='word' data-act='0'>propeller</span><span class='word' data-act='0'>of</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>plane</span><span class='word' data-act='0'>standing</span><span class='word' data-act='0'>parked</span><span class='word' data-act='0'>on</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>field</span><span class='word' data-act='0'>of</span><span class='word' data-act='0'>grass</span><span class='word' data-act='0'>.</span></div><div class='hyp'><strong>Hypothesis:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>child</span><span class='word' data-act='0'>is</span><span class='word' data-act='0'>reaching</span><span class='word' data-act='0'>to</span><span class='word' data-act='0'>touch</span><span class='word' data-act='0'>the</span><span class='word' data-act='0'>propeller</span><span class='word' data-act='0'>of</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>plane</span><span class='word' data-act='0'>.</span></div><div class='pairinfo'><span class='act'><strong>ACT</strong> <span class='word' data-act='-1.00'>0.00</span></span> <strong>GT</strong> <span class='word entailment'>entailment</span> <strong>PRED</strong> <span class='word entailment'>entailment</span></div></div></li><li class='sentence list-group-item'><div class='pair'><div class='pre'><strong>Premise:</strong> <span class='word' data-act='0'>under</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>blue</span><span class='word' data-act='0'>sky</span><span class='word' data-act='0'>with</span><span class='word' data-act='0'>white</span><span class='word' data-act='0'>clouds</span><span class='word' data-act='0'>,</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>child</span><span class='word' data-act='0'>reaches</span><span class='word' data-act='0'>up</span><span class='word' data-act='0'>to</span><span class='word' data-act='0'>touch</span><span class='word' data-act='0'>the</span><span class='word' data-act='0'>propeller</span><span class='word' data-act='0'>of</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>plane</span><span class='word' data-act='0'>standing</span><span class='word' data-act='0'>parked</span><span class='word' data-act='0'>on</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>field</span><span class='word' data-act='0'>of</span><span class='word' data-act='0'>grass</span><span class='word' data-act='0'>.</span></div><div class='hyp'><strong>Hypothesis:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>child</span><span class='word' data-act='0'>is</span><span class='word' data-act='0'>reaching</span><span class='word' data-act='0'>to</span><span class='word' data-act='0'>touch</span><span class='word' data-act='0'>the</span><span class='word' data-act='0'>propeller</span><span class='word' data-act='0'>out</span><span class='word' data-act='0'>of</span><span class='word' data-act='0'>curiosity</span><span class='word' data-act='0'>.</span></div><div class='pairinfo'><span class='act'><strong>ACT</strong> <span class='word' data-act='-1.00'>0.00</span></span> <strong>GT</strong> <span class='word neutral'>neutral</span> <strong>PRED</strong> <span class='word neutral'>neutral</span></div></div></li><li class='sentence list-group-item'><div class='pair'><div class='pre'><strong>Premise:</strong> <span class='word' data-act='0'>under</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>blue</span><span class='word' data-act='0'>sky</span><span class='word' data-act='0'>with</span><span class='word' data-act='0'>white</span><span class='word' data-act='0'>clouds</span><span class='word' data-act='0'>,</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>child</span><span class='word' data-act='0'>reaches</span><span class='word' data-act='0'>up</span><span class='word' data-act='0'>to</span><span class='word' data-act='0'>touch</span><span class='word' data-act='0'>the</span><span class='word' data-act='0'>propeller</span><span class='word' data-act='0'>of</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>plane</span><span class='word' data-act='0'>standing</span><span class='word' data-act='0'>parked</span><span class='word' data-act='0'>on</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>field</span><span class='word' data-act='0'>of</span><span class='word' data-act='0'>grass</span><span class='word' data-act='0'>.</span></div><div class='hyp'><strong>Hypothesis:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>child</span><span class='word' data-act='0'>is</span><span class='word' data-act='0'>playing</span><span class='word' data-act='0'>with</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>ball</span><span class='word' data-act='0'>.</span></div><div class='pairinfo'><span class='act'><strong>ACT</strong> <span class='word' data-act='-1.00'>0.00</span></span> <strong>GT</strong> <span class='word contradiction'>contradiction</span> <strong>PRED</strong> <span class='word contradiction'>contradiction</span></div></div></li><li class='sentence list-group-item'><div class='pair'><div class='pre'><strong>Premise:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>young</span><span class='word' data-act='0'>boy</span><span class='word' data-act='0'>playing</span><span class='word' data-act='0'>in</span><span class='word' data-act='0'>the</span><span class='word' data-act='0'>grass</span><span class='word' data-act='0'>.</span></div><div class='hyp'><strong>Hypothesis:</strong> <span class='word' data-act='0'>the</span><span class='word' data-act='0'>boy</span><span class='word' data-act='0'>is</span><span class='word' data-act='0'>playing</span><span class='word' data-act='0'>make</span><span class='word' data-act='0'>believe</span><span class='word' data-act='0'>.</span></div><div class='pairinfo'><span class='act'><strong>ACT</strong> <span class='word' data-act='-1.00'>0.00</span></span> <strong>GT</strong> <span class='word neutral'>neutral</span> <strong>PRED</strong> <span class='word neutral'>neutral</span></div></div></li></ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+    <div class="cm-section">
+    
+<div class="cm">
+<h5 class="text-muted cmtitle">SNLI (Acc: 0.82 Entropy: 1.06)</h5>
+<table class="table card-table cmtable">
+  <thead>
+    <tr>
+      <th scope="col"></th>
+      <th scope="col">PRED: entail</th>
+      <th scope="col">PRED: neutral</th>
+      <th scope="col">PRED: contra </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">GT: entail</th>
+      <td>27</td>
+      <td>6</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th scope="row">GT: neutral</th>
+      <td>2</td>
+      <td>40</td>
+      <td>8</td>
+    </tr>
+    <tr>
+      <th scope="row">GT: contra</th>
+      <td>3</td>
+      <td>6</td>
+      <td>58</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+    </div>
+    
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+<div class="card unit" data-unit="16" data-iou="0.119" data-label="((((hyp:tok:for OR hyp:tok:to) OR hyp:tok:outdoors) AND (NOT pre:tok:to)) OR hyp:tok:tall)" data-category="((((hyp OR hyp) OR hyp) AND (NOT pre)) OR hyp)" data-entail="0.021715952083468437" data-neutral="0.010245283134281635" data-contra="-0.04233766719698906" data-snli-entropy="0.8940900883869576">
+  <div class="card-body">
+    <h5 class="card-title">Unit 16 ((((hyp:tok:for OR hyp:tok:to) OR hyp:tok:outdoors) AND (NOT pre:tok:to)) OR hyp:tok:tall)</h5>
+    <h6 class="card-subtitle mb-2 text-muted"><span class='category text-muted'>((((hyp OR hyp) OR hyp) AND (NOT pre)) OR hyp)</span> IoU: 0.119 Entail: <span class='word' data-act='0.217'>0.022</span> Neutral: <span class='word' data-act='0.102'>0.010</span> Contra: <span class='word' data-act='-0.423'>-0.042</span></h6>
+    
+<div class="accordion mb-2" id="a16-accordion">
+  <div class="card">
+    <div class="card-header" id="a16-0-header">
+      <h2 class="mb-0">
+        <button class="btn btn-link" type="button" data-toggle="collapse" data-target="#a16-0">
+        Highest Act (SNLI)
+        </button>
+      </h2>
+    </div>
+
+    <div id="a16-0" class="collapse" data-parent="#a16-accordion">
+      <div class="card-body">
+          <ul class='list-group list-group-flush'><li class='sentence list-group-item'><div class='pair'><div class='pre'><strong>Premise:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>woman</span><span class='word' data-act='0'>wearing</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>red</span><span class='word' data-act='0'>scarf</span><span class='word' data-act='0'>raises</span><span class='word' data-act='0'>her</span><span class='word' data-act='0'>hand</span><span class='word' data-act='0'>as</span><span class='word' data-act='0'>she</span><span class='word' data-act='0'>walks</span><span class='word' data-act='0'>in</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>parade</span><span class='word' data-act='0'>.</span></div><div class='hyp'><strong>Hypothesis:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>woman</span><span class='word' data-act='0'>raises</span><span class='word' data-act='0'>her</span><span class='word' data-act='0'>hand</span><span class='word' data-act='0'>as</span><span class='word' data-act='0'>she</span><span class='word' data-act='0'>walks</span><span class='word' data-act='0'>in</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>parade</span><span class='word' data-act='0'>for</span><span class='word' data-act='0'>st.</span><span class='word' data-act='0'>patrick</span><span class='word' data-act='0'>&apos;s</span><span class='word' data-act='0'>day</span><span class='word' data-act='0'>.</span></div><div class='pairinfo'><span class='act'><strong>ACT</strong> <span class='word' data-act='3.06'>30.64</span></span> <strong>GT</strong> <span class='word neutral'>neutral</span> <strong>PRED</strong> <span class='word neutral'>neutral</span></div></div></li><li class='sentence list-group-item'><div class='pair'><div class='pre'><strong>Premise:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>guy</span><span class='word' data-act='0'>on</span><span class='word' data-act='0'>inline</span><span class='word' data-act='0'>skates</span><span class='word' data-act='0'>with</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>white</span><span class='word' data-act='0'>hat</span><span class='word' data-act='0'>is</span><span class='word' data-act='0'>on</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>yellow</span><span class='word' data-act='0'>rail</span><span class='word' data-act='0'>.</span></div><div class='hyp'><strong>Hypothesis:</strong> <span class='word' data-act='0'>the</span><span class='word' data-act='0'>guy</span><span class='word' data-act='0'>on</span><span class='word' data-act='0'>inline</span><span class='word' data-act='0'>skates</span><span class='word' data-act='0'>is</span><span class='word' data-act='0'>trying</span><span class='word' data-act='0'>to</span><span class='word' data-act='0'>impress</span><span class='word' data-act='0'>his</span><span class='word' data-act='0'>girlfriend</span><span class='word' data-act='0'>.</span></div><div class='pairinfo'><span class='act'><strong>ACT</strong> <span class='word' data-act='3.00'>30.00</span></span> <strong>GT</strong> <span class='word neutral'>neutral</span> <strong>PRED</strong> <span class='word neutral'>neutral</span></div></div></li><li class='sentence list-group-item'><div class='pair'><div class='pre'><strong>Premise:</strong> <span class='word' data-act='0'>three</span><span class='word' data-act='0'>men</span><span class='word' data-act='0'>;</span><span class='word' data-act='0'>one</span><span class='word' data-act='0'>pedaling</span><span class='word' data-act='0'>while</span><span class='word' data-act='0'>playing</span><span class='word' data-act='0'>drums</span><span class='word' data-act='0'>,</span><span class='word' data-act='0'>one</span><span class='word' data-act='0'>playing</span><span class='word' data-act='0'>piano</span><span class='word' data-act='0'>and</span><span class='word' data-act='0'>one</span><span class='word' data-act='0'>both</span><span class='word' data-act='0'>pedaling</span><span class='word' data-act='0'>and</span><span class='word' data-act='0'>steering</span><span class='word' data-act='0'>,</span><span class='word' data-act='0'>move</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>type</span><span class='word' data-act='0'>of</span><span class='word' data-act='0'>mobile</span><span class='word' data-act='0'>band</span><span class='word' data-act='0'>down</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>street</span><span class='word' data-act='0'>.</span></div><div class='hyp'><strong>Hypothesis:</strong> <span class='word' data-act='0'>three</span><span class='word' data-act='0'>men</span><span class='word' data-act='0'>are</span><span class='word' data-act='0'>trying</span><span class='word' data-act='0'>to</span><span class='word' data-act='0'>attract</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>crowd</span><span class='word' data-act='0'>and</span><span class='word' data-act='0'>take</span><span class='word' data-act='0'>them</span><span class='word' data-act='0'>to</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>bar</span><span class='word' data-act='0'>where</span><span class='word' data-act='0'>they</span><span class='word' data-act='0'>will</span><span class='word' data-act='0'>be</span><span class='word' data-act='0'>playing</span><span class='word' data-act='0'>later</span></div><div class='pairinfo'><span class='act'><strong>ACT</strong> <span class='word' data-act='2.82'>28.16</span></span> <strong>GT</strong> <span class='word neutral'>neutral</span> <strong>PRED</strong> <span class='word neutral'>neutral</span></div></div></li><li class='sentence list-group-item'><div class='pair'><div class='pre'><strong>Premise:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>baby</span><span class='word' data-act='0'>wearing</span><span class='word' data-act='0'>yellow</span><span class='word' data-act='0'>is</span><span class='word' data-act='0'>pretending</span><span class='word' data-act='0'>to</span><span class='word' data-act='0'>be</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>doctor</span><span class='word' data-act='0'>while</span><span class='word' data-act='0'>inside</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>stroller</span><span class='word' data-act='0'>.</span></div><div class='hyp'><strong>Hypothesis:</strong> <span class='word' data-act='0'>the</span><span class='word' data-act='0'>baby</span><span class='word' data-act='0'>wants</span><span class='word' data-act='0'>to</span><span class='word' data-act='0'>be</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>doctor</span><span class='word' data-act='0'>when</span><span class='word' data-act='0'>he</span><span class='word' data-act='0'>/</span><span class='word' data-act='0'>she</span><span class='word' data-act='0'>grows</span><span class='word' data-act='0'>up</span></div><div class='pairinfo'><span class='act'><strong>ACT</strong> <span class='word' data-act='2.74'>27.37</span></span> <strong>GT</strong> <span class='word neutral'>neutral</span> <strong>PRED</strong> <span class='word neutral'>neutral</span></div></div></li><li class='sentence list-group-item'><div class='pair'><div class='pre'><strong>Premise:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>child</span><span class='word' data-act='0'>is</span><span class='word' data-act='0'>wearing</span><span class='word' data-act='0'>white</span><span class='word' data-act='0'>and</span><span class='word' data-act='0'>blue</span><span class='word' data-act='0'>face</span><span class='word' data-act='0'>paint</span><span class='word' data-act='0'>.</span></div><div class='hyp'><strong>Hypothesis:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>child</span><span class='word' data-act='0'>is</span><span class='word' data-act='0'>celebrating</span><span class='word' data-act='0'>his</span><span class='word' data-act='0'>favorite</span><span class='word' data-act='0'>team</span><span class='word' data-act='0'>with</span><span class='word' data-act='0'>face</span><span class='word' data-act='0'>paint</span><span class='word' data-act='0'>.</span></div><div class='pairinfo'><span class='act'><strong>ACT</strong> <span class='word' data-act='2.62'>26.18</span></span> <strong>GT</strong> <span class='word neutral'>neutral</span> <strong>PRED</strong> <span class='word neutral'>neutral</span></div></div></li></ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" id="a16-1-header">
+      <h2 class="mb-0">
+        <button class="btn btn-link" type="button" data-toggle="collapse" data-target="#a16-1">
+        Other examples of mask (SNLI)
+        </button>
+      </h2>
+    </div>
+
+    <div id="a16-1" class="collapse" data-parent="#a16-accordion">
+      <div class="card-body">
+          <ul class='list-group list-group-flush'><li class='sentence list-group-item'><div class='pair'><div class='pre'><strong>Premise:</strong> <span class='word' data-act='0'>two</span><span class='word' data-act='0'>young</span><span class='word' data-act='0'>children</span><span class='word' data-act='0'>in</span><span class='word' data-act='0'>blue</span><span class='word' data-act='0'>jerseys</span><span class='word' data-act='0'>,</span><span class='word' data-act='0'>one</span><span class='word' data-act='0'>with</span><span class='word' data-act='0'>the</span><span class='word' data-act='0'>number</span><span class='word' data-act='0'>9</span><span class='word' data-act='0'>and</span><span class='word' data-act='0'>one</span><span class='word' data-act='0'>with</span><span class='word' data-act='0'>the</span><span class='word' data-act='0'>number</span><span class='word' data-act='0'>2</span><span class='word' data-act='0'>are</span><span class='word' data-act='0'>standing</span><span class='word' data-act='0'>on</span><span class='word' data-act='0'>wooden</span><span class='word' data-act='0'>steps</span><span class='word' data-act='0'>in</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>bathroom</span><span class='word' data-act='0'>and</span><span class='word' data-act='0'>washing</span><span class='word' data-act='0'>their</span><span class='word' data-act='0'>hands</span><span class='word' data-act='0'>in</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>sink</span><span class='word' data-act='0'>.</span></div><div class='hyp'><strong>Hypothesis:</strong> <span class='word' data-act='0'>two</span><span class='word' data-act='0'>kids</span><span class='word' data-act='0'>in</span><span class='word' data-act='0'>jackets</span><span class='word' data-act='0'>walk</span><span class='word' data-act='0'>to</span><span class='word' data-act='0'>school</span><span class='word' data-act='0'>.</span></div><div class='pairinfo'><span class='act'><strong>ACT</strong> <span class='word' data-act='0.22'>2.16</span></span> <strong>GT</strong> <span class='word contradiction'>contradiction</span> <strong>PRED</strong> <span class='word contradiction'>contradiction</span></div></div></li><li class='sentence list-group-item'><div class='pair'><div class='pre'><strong>Premise:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>senior</span><span class='word' data-act='0'>is</span><span class='word' data-act='0'>waiting</span><span class='word' data-act='0'>at</span><span class='word' data-act='0'>the</span><span class='word' data-act='0'>window</span><span class='word' data-act='0'>of</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>restaurant</span><span class='word' data-act='0'>that</span><span class='word' data-act='0'>serves</span><span class='word' data-act='0'>sandwiches</span><span class='word' data-act='0'>.</span></div><div class='hyp'><strong>Hypothesis:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>person</span><span class='word' data-act='0'>waits</span><span class='word' data-act='0'>to</span><span class='word' data-act='0'>be</span><span class='word' data-act='0'>served</span><span class='word' data-act='0'>his</span><span class='word' data-act='0'>food</span><span class='word' data-act='0'>.</span></div><div class='pairinfo'><span class='act'><strong>ACT</strong> <span class='word' data-act='-1.00'>0.00</span></span> <strong>GT</strong> <span class='word entailment'>entailment</span> <strong>PRED</strong> <span class='word entailment'>entailment</span></div></div></li><li class='sentence list-group-item'><div class='pair'><div class='pre'><strong>Premise:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>senior</span><span class='word' data-act='0'>is</span><span class='word' data-act='0'>waiting</span><span class='word' data-act='0'>at</span><span class='word' data-act='0'>the</span><span class='word' data-act='0'>window</span><span class='word' data-act='0'>of</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>restaurant</span><span class='word' data-act='0'>that</span><span class='word' data-act='0'>serves</span><span class='word' data-act='0'>sandwiches</span><span class='word' data-act='0'>.</span></div><div class='hyp'><strong>Hypothesis:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>man</span><span class='word' data-act='0'>is</span><span class='word' data-act='0'>waiting</span><span class='word' data-act='0'>in</span><span class='word' data-act='0'>line</span><span class='word' data-act='0'>for</span><span class='word' data-act='0'>the</span><span class='word' data-act='0'>bus</span><span class='word' data-act='0'>.</span></div><div class='pairinfo'><span class='act'><strong>ACT</strong> <span class='word' data-act='-1.00'>0.00</span></span> <strong>GT</strong> <span class='word contradiction'>contradiction</span> <strong>PRED</strong> <span class='word contradiction'>contradiction</span></div></div></li><li class='sentence list-group-item'><div class='pair'><div class='pre'><strong>Premise:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>senior</span><span class='word' data-act='0'>is</span><span class='word' data-act='0'>waiting</span><span class='word' data-act='0'>at</span><span class='word' data-act='0'>the</span><span class='word' data-act='0'>window</span><span class='word' data-act='0'>of</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>restaurant</span><span class='word' data-act='0'>that</span><span class='word' data-act='0'>serves</span><span class='word' data-act='0'>sandwiches</span><span class='word' data-act='0'>.</span></div><div class='hyp'><strong>Hypothesis:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>man</span><span class='word' data-act='0'>is</span><span class='word' data-act='0'>looking</span><span class='word' data-act='0'>to</span><span class='word' data-act='0'>order</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>grilled</span><span class='word' data-act='0'>cheese</span><span class='word' data-act='0'>sandwich</span><span class='word' data-act='0'>.</span></div><div class='pairinfo'><span class='act'><strong>ACT</strong> <span class='word' data-act='-1.00'>0.00</span></span> <strong>GT</strong> <span class='word neutral'>neutral</span> <strong>PRED</strong> <span class='word neutral'>neutral</span></div></div></li><li class='sentence list-group-item'><div class='pair'><div class='pre'><strong>Premise:</strong> <span class='word' data-act='0'>man</span><span class='word' data-act='0'>in</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>black</span><span class='word' data-act='0'>suit</span><span class='word' data-act='0'>,</span><span class='word' data-act='0'>white</span><span class='word' data-act='0'>shirt</span><span class='word' data-act='0'>and</span><span class='word' data-act='0'>black</span><span class='word' data-act='0'>bowtie</span><span class='word' data-act='0'>playing</span><span class='word' data-act='0'>an</span><span class='word' data-act='0'>instrument</span><span class='word' data-act='0'>with</span><span class='word' data-act='0'>the</span><span class='word' data-act='0'>rest</span><span class='word' data-act='0'>of</span><span class='word' data-act='0'>his</span><span class='word' data-act='0'>symphony</span><span class='word' data-act='0'>surrounding</span><span class='word' data-act='0'>him</span><span class='word' data-act='0'>.</span></div><div class='hyp'><strong>Hypothesis:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>tall</span><span class='word' data-act='0'>person</span><span class='word' data-act='0'>in</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>suit</span></div><div class='pairinfo'><span class='act'><strong>ACT</strong> <span class='word' data-act='0.85'>8.52</span></span> <strong>GT</strong> <span class='word neutral'>neutral</span> <strong>PRED</strong> <span class='word neutral'>neutral</span></div></div></li></ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+    <div class="cm-section">
+    
+<div class="cm">
+<h5 class="text-muted cmtitle">SNLI (Acc: 0.81 Entropy: 0.89)</h5>
+<table class="table card-table cmtable">
+  <thead>
+    <tr>
+      <th scope="col"></th>
+      <th scope="col">PRED: entail</th>
+      <th scope="col">PRED: neutral</th>
+      <th scope="col">PRED: contra </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">GT: entail</th>
+      <td>134</td>
+      <td>40</td>
+      <td>10</td>
+    </tr>
+    <tr>
+      <th scope="row">GT: neutral</th>
+      <td>26</td>
+      <td>629</td>
+      <td>53</td>
+    </tr>
+    <tr>
+      <th scope="row">GT: contra</th>
+      <td>7</td>
+      <td>70</td>
+      <td>126</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+    </div>
+    
+  </div>
+</div>
+
+
+
+
+
+<div class="card unit" data-unit="874" data-iou="0.099" data-label="((((hyp:tok:human OR pre:tok:band) OR hyp:tok:someone) AND (NOT hyp:tag:in)) OR hyp:tok:vehicles)" data-category="((((hyp OR pre) OR hyp) AND (NOT hyp)) OR hyp)" data-entail="-0.0244192685931921" data-neutral="-0.014899971894919872" data-contra="-0.09815312176942825" data-snli-entropy="1.045978165699395">
+  <div class="card-body">
+    <h5 class="card-title">Unit 874 ((((hyp:tok:human OR pre:tok:band) OR hyp:tok:someone) AND (NOT hyp:tag:in)) OR hyp:tok:vehicles)</h5>
+    <h6 class="card-subtitle mb-2 text-muted"><span class='category text-muted'>((((hyp OR pre) OR hyp) AND (NOT hyp)) OR hyp)</span> IoU: 0.099 Entail: <span class='word' data-act='-0.244'>-0.024</span> Neutral: <span class='word' data-act='-0.149'>-0.015</span> Contra: <span class='word' data-act='-0.982'>-0.098</span></h6>
+    
+<div class="accordion mb-2" id="a874-accordion">
+  <div class="card">
+    <div class="card-header" id="a874-0-header">
+      <h2 class="mb-0">
+        <button class="btn btn-link" type="button" data-toggle="collapse" data-target="#a874-0">
+        Highest Act (SNLI)
+        </button>
+      </h2>
+    </div>
+
+    <div id="a874-0" class="collapse" data-parent="#a874-accordion">
+      <div class="card-body">
+          <ul class='list-group list-group-flush'><li class='sentence list-group-item'><div class='pair'><div class='pre'><strong>Premise:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>man</span><span class='word' data-act='0'>wearing</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>black</span><span class='word' data-act='0'>t</span><span class='word' data-act='0'>-</span><span class='word' data-act='0'>shirt</span><span class='word' data-act='0'>and</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>tan</span><span class='word' data-act='0'>jacket</span><span class='word' data-act='0'>wrapped</span><span class='word' data-act='0'>around</span><span class='word' data-act='0'>his</span><span class='word' data-act='0'>waist</span><span class='word' data-act='0'>pulls</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>wheeled</span><span class='word' data-act='0'>gray</span><span class='word' data-act='0'>and</span><span class='word' data-act='0'>black</span><span class='word' data-act='0'>bag</span><span class='word' data-act='0'>as</span><span class='word' data-act='0'>he</span><span class='word' data-act='0'>walks</span><span class='word' data-act='0'>next</span><span class='word' data-act='0'>to</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>building</span><span class='word' data-act='0'>that</span><span class='word' data-act='0'>has</span><span class='word' data-act='0'>large</span><span class='word' data-act='0'>glass</span><span class='word' data-act='0'>windows</span><span class='word' data-act='0'>.</span></div><div class='hyp'><strong>Hypothesis:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>person</span><span class='word' data-act='0'>walking</span><span class='word' data-act='0'>outside</span><span class='word' data-act='0'>.</span></div><div class='pairinfo'><span class='act'><strong>ACT</strong> <span class='word' data-act='1.05'>10.48</span></span> <strong>GT</strong> <span class='word entailment'>entailment</span> <strong>PRED</strong> <span class='word entailment'>entailment</span></div></div></li><li class='sentence list-group-item'><div class='pair'><div class='pre'><strong>Premise:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>man</span><span class='word' data-act='0'>with</span><span class='word' data-act='0'>black</span><span class='word' data-act='0'>pants</span><span class='word' data-act='0'>on</span><span class='word' data-act='0'>walks</span><span class='word' data-act='0'>by</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>wall</span><span class='word' data-act='0'>with</span><span class='word' data-act='0'>unique</span><span class='word' data-act='0'>art</span><span class='word' data-act='0'>painted</span><span class='word' data-act='0'>on</span><span class='word' data-act='0'>it</span><span class='word' data-act='0'>.</span></div><div class='hyp'><strong>Hypothesis:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>man</span><span class='word' data-act='0'>is</span><span class='word' data-act='0'>near</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>structure</span><span class='word' data-act='0'>.</span></div><div class='pairinfo'><span class='act'><strong>ACT</strong> <span class='word' data-act='0.99'>9.87</span></span> <strong>GT</strong> <span class='word entailment'>entailment</span> <strong>PRED</strong> <span class='word entailment'>entailment</span></div></div></li><li class='sentence list-group-item'><div class='pair'><div class='pre'><strong>Premise:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>busy</span><span class='word' data-act='0'>street</span><span class='word' data-act='0'>scene</span><span class='word' data-act='0'>on</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>rainy</span><span class='word' data-act='0'>day</span><span class='word' data-act='0'>full</span><span class='word' data-act='0'>of</span><span class='word' data-act='0'>umbrella</span><span class='word' data-act='0'>toting</span><span class='word' data-act='0'>walkers</span><span class='word' data-act='0'>.</span></div><div class='hyp'><strong>Hypothesis:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>bunch</span><span class='word' data-act='0'>of</span><span class='word' data-act='0'>people</span><span class='word' data-act='0'>wearing</span><span class='word' data-act='0'>glasses</span><span class='word' data-act='0'>.</span></div><div class='pairinfo'><span class='act'><strong>ACT</strong> <span class='word' data-act='0.94'>9.38</span></span> <strong>GT</strong> <span class='word neutral'>neutral</span> <strong>PRED</strong> <span class='word neutral'>neutral</span></div></div></li><li class='sentence list-group-item'><div class='pair'><div class='pre'><strong>Premise:</strong> <span class='word' data-act='0'>lady</span><span class='word' data-act='0'>vendor</span><span class='word' data-act='0'>selling</span><span class='word' data-act='0'>her</span><span class='word' data-act='0'>goods</span><span class='word' data-act='0'>,</span><span class='word' data-act='0'>one</span><span class='word' data-act='0'>man</span><span class='word' data-act='0'>standing</span><span class='word' data-act='0'>on</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>post</span><span class='word' data-act='0'>,</span><span class='word' data-act='0'>and</span><span class='word' data-act='0'>two</span><span class='word' data-act='0'>men</span><span class='word' data-act='0'>in</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>wholesale</span><span class='word' data-act='0'>store</span><span class='word' data-act='0'>.</span></div><div class='hyp'><strong>Hypothesis:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>woman</span><span class='word' data-act='0'>and</span><span class='word' data-act='0'>three</span><span class='word' data-act='0'>men</span><span class='word' data-act='0'>.</span></div><div class='pairinfo'><span class='act'><strong>ACT</strong> <span class='word' data-act='0.93'>9.31</span></span> <strong>GT</strong> <span class='word entailment'>entailment</span> <strong>PRED</strong> <span class='word entailment'>entailment</span></div></div></li><li class='sentence list-group-item'><div class='pair'><div class='pre'><strong>Premise:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>youth</span><span class='word' data-act='0'>is</span><span class='word' data-act='0'>kicking</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>soccer</span><span class='word' data-act='0'>ball</span><span class='word' data-act='0'>in</span><span class='word' data-act='0'>an</span><span class='word' data-act='0'>empty</span><span class='word' data-act='0'>brick</span><span class='word' data-act='0'>area</span><span class='word' data-act='0'>.</span></div><div class='hyp'><strong>Hypothesis:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>human</span><span class='word' data-act='0'>kicking</span><span class='word' data-act='0'>.</span></div><div class='pairinfo'><span class='act'><strong>ACT</strong> <span class='word' data-act='0.90'>9.01</span></span> <strong>GT</strong> <span class='word entailment'>entailment</span> <strong>PRED</strong> <span class='word entailment'>entailment</span></div></div></li></ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" id="a874-1-header">
+      <h2 class="mb-0">
+        <button class="btn btn-link" type="button" data-toggle="collapse" data-target="#a874-1">
+        Other examples of mask (SNLI)
+        </button>
+      </h2>
+    </div>
+
+    <div id="a874-1" class="collapse" data-parent="#a874-accordion">
+      <div class="card-body">
+          <ul class='list-group list-group-flush'><li class='sentence list-group-item'><div class='pair'><div class='pre'><strong>Premise:</strong> <span class='word' data-act='0'>two</span><span class='word' data-act='0'>black</span><span class='word' data-act='0'>little</span><span class='word' data-act='0'>boys</span><span class='word' data-act='0'>hanging</span><span class='word' data-act='0'>over</span><span class='word' data-act='0'>an</span><span class='word' data-act='0'>upside</span><span class='word' data-act='0'>down</span><span class='word' data-act='0'>bicycle</span><span class='word' data-act='0'>,</span><span class='word' data-act='0'>one</span><span class='word' data-act='0'>examining</span><span class='word' data-act='0'>the</span><span class='word' data-act='0'>pedal</span><span class='word' data-act='0'>.</span></div><div class='hyp'><strong>Hypothesis:</strong> <span class='word' data-act='0'>someone</span><span class='word' data-act='0'>is</span><span class='word' data-act='0'>riding</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>bike</span><span class='word' data-act='0'>.</span></div><div class='pairinfo'><span class='act'><strong>ACT</strong> <span class='word' data-act='-1.00'>0.00</span></span> <strong>GT</strong> <span class='word contradiction'>contradiction</span> <strong>PRED</strong> <span class='word entailment'>entailment</span></div></div></li><li class='sentence list-group-item'><div class='pair'><div class='pre'><strong>Premise:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>small</span><span class='word' data-act='0'>baby</span><span class='word' data-act='0'>,</span><span class='word' data-act='0'>possibly</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>newborn</span><span class='word' data-act='0'>is</span><span class='word' data-act='0'>being</span><span class='word' data-act='0'>bathed</span><span class='word' data-act='0'>by</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>person</span><span class='word' data-act='0'>in</span><span class='word' data-act='0'>blue</span><span class='word' data-act='0'>scrubs</span><span class='word' data-act='0'>wearing</span><span class='word' data-act='0'>protective</span><span class='word' data-act='0'>gloves</span><span class='word' data-act='0'>.</span></div><div class='hyp'><strong>Hypothesis:</strong> <span class='word' data-act='0'>someone</span><span class='word' data-act='0'>is</span><span class='word' data-act='0'>helping</span><span class='word' data-act='0'>bathe</span><span class='word' data-act='0'>the</span><span class='word' data-act='0'>small</span><span class='word' data-act='0'>baby</span><span class='word' data-act='0'>.</span></div><div class='pairinfo'><span class='act'><strong>ACT</strong> <span class='word' data-act='-1.00'>0.00</span></span> <strong>GT</strong> <span class='word entailment'>entailment</span> <strong>PRED</strong> <span class='word neutral'>neutral</span></div></div></li><li class='sentence list-group-item'><div class='pair'><div class='pre'><strong>Premise:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>gentlemen</span><span class='word' data-act='0'>dressed</span><span class='word' data-act='0'>in</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>purple</span><span class='word' data-act='0'>shirt</span><span class='word' data-act='0'>with</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>red</span><span class='word' data-act='0'>apron</span><span class='word' data-act='0'>selling</span><span class='word' data-act='0'>items</span><span class='word' data-act='0'>to</span><span class='word' data-act='0'>eat</span><span class='word' data-act='0'>at</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>sport</span><span class='word' data-act='0'>event</span><span class='word' data-act='0'>held</span><span class='word' data-act='0'>during</span><span class='word' data-act='0'>the</span><span class='word' data-act='0'>day</span><span class='word' data-act='0'>in</span><span class='word' data-act='0'>the</span><span class='word' data-act='0'>summer</span><span class='word' data-act='0'>time</span><span class='word' data-act='0'>.</span></div><div class='hyp'><strong>Hypothesis:</strong> <span class='word' data-act='0'>there</span><span class='word' data-act='0'>is</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>human</span><span class='word' data-act='0'>selling</span><span class='word' data-act='0'>hot</span><span class='word' data-act='0'>dogs</span><span class='word' data-act='0'>.</span></div><div class='pairinfo'><span class='act'><strong>ACT</strong> <span class='word' data-act='-1.00'>0.00</span></span> <strong>GT</strong> <span class='word neutral'>neutral</span> <strong>PRED</strong> <span class='word neutral'>neutral</span></div></div></li><li class='sentence list-group-item'><div class='pair'><div class='pre'><strong>Premise:</strong> <span class='word' data-act='0'>woman</span><span class='word' data-act='0'>being</span><span class='word' data-act='0'>photographed</span><span class='word' data-act='0'>near</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>bicycle</span><span class='word' data-act='0'>.</span></div><div class='hyp'><strong>Hypothesis:</strong> <span class='word' data-act='0'>someone</span><span class='word' data-act='0'>is</span><span class='word' data-act='0'>shooting</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>photo</span><span class='word' data-act='0'>.</span></div><div class='pairinfo'><span class='act'><strong>ACT</strong> <span class='word' data-act='-1.00'>0.00</span></span> <strong>GT</strong> <span class='word entailment'>entailment</span> <strong>PRED</strong> <span class='word entailment'>entailment</span></div></div></li><li class='sentence list-group-item'><div class='pair'><div class='pre'><strong>Premise:</strong> <span class='word' data-act='0'>someone</span><span class='word' data-act='0'>holding</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>bag</span><span class='word' data-act='0'>of</span><span class='word' data-act='0'>oranges</span><span class='word' data-act='0'>walking</span><span class='word' data-act='0'>outside</span><span class='word' data-act='0'>.</span></div><div class='hyp'><strong>Hypothesis:</strong> <span class='word' data-act='0'>someone</span><span class='word' data-act='0'>is</span><span class='word' data-act='0'>holding</span><span class='word' data-act='0'>oranges</span><span class='word' data-act='0'>and</span><span class='word' data-act='0'>walking</span></div><div class='pairinfo'><span class='act'><strong>ACT</strong> <span class='word' data-act='-1.00'>0.00</span></span> <strong>GT</strong> <span class='word entailment'>entailment</span> <strong>PRED</strong> <span class='word entailment'>entailment</span></div></div></li></ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+    <div class="cm-section">
+    
+<div class="cm">
+<h5 class="text-muted cmtitle">SNLI (Acc: 0.86 Entropy: 1.05)</h5>
+<table class="table card-table cmtable">
+  <thead>
+    <tr>
+      <th scope="col"></th>
+      <th scope="col">PRED: entail</th>
+      <th scope="col">PRED: neutral</th>
+      <th scope="col">PRED: contra </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">GT: entail</th>
+      <td>51</td>
+      <td>2</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th scope="row">GT: neutral</th>
+      <td>4</td>
+      <td>30</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th scope="row">GT: contra</th>
+      <td>4</td>
+      <td>3</td>
+      <td>17</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+    </div>
+    
+  </div>
+</div>
+
+
+
+
+<div class="card unit" data-unit="782" data-iou="0.103" data-label="(((((NOT oth:overlap:overlap50) AND hyp:tag:in) AND hyp:tag:.) AND (NOT pre:tag:cc)) AND (NOT pre:tok:while))" data-category="(((((NOT oth) AND hyp) AND hyp) AND (NOT pre)) AND (NOT pre))" data-entail="-0.06328293681144714" data-neutral="0.024761885404586792" data-contra="0.027687976136803627" data-snli-entropy="1.047188038919583">
+  <div class="card-body">
+    <h5 class="card-title">Unit 782 (((((NOT oth:overlap:overlap50) AND hyp:tag:in) AND hyp:tag:.) AND (NOT pre:tag:cc)) AND (NOT pre:tok:while))</h5>
+    <h6 class="card-subtitle mb-2 text-muted"><span class='category text-muted'>(((((NOT oth) AND hyp) AND hyp) AND (NOT pre)) AND (NOT pre))</span> IoU: 0.103 Entail: <span class='word' data-act='-0.633'>-0.063</span> Neutral: <span class='word' data-act='0.248'>0.025</span> Contra: <span class='word' data-act='0.277'>0.028</span></h6>
+    
+<div class="accordion mb-2" id="a782-accordion">
+  <div class="card">
+    <div class="card-header" id="a782-0-header">
+      <h2 class="mb-0">
+        <button class="btn btn-link" type="button" data-toggle="collapse" data-target="#a782-0">
+        Highest Act (SNLI)
+        </button>
+      </h2>
+    </div>
+
+    <div id="a782-0" class="collapse" data-parent="#a782-accordion">
+      <div class="card-body">
+          <ul class='list-group list-group-flush'><li class='sentence list-group-item'><div class='pair'><div class='pre'><strong>Premise:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>woman</span><span class='word' data-act='0'>in</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>wheelchair</span><span class='word' data-act='0'>is</span><span class='word' data-act='0'>talking</span><span class='word' data-act='0'>to</span><span class='word' data-act='0'>her</span><span class='word' data-act='0'>friend</span><span class='word' data-act='0'>while</span><span class='word' data-act='0'>surrounded</span><span class='word' data-act='0'>by</span><span class='word' data-act='0'>other</span><span class='word' data-act='0'>people</span><span class='word' data-act='0'>walking</span><span class='word' data-act='0'>in</span><span class='word' data-act='0'>the</span><span class='word' data-act='0'>park</span><span class='word' data-act='0'>.</span></div><div class='hyp'><strong>Hypothesis:</strong> <span class='word' data-act='0'>the</span><span class='word' data-act='0'>woman</span><span class='word' data-act='0'>is</span><span class='word' data-act='0'>eating</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>hotdog</span><span class='word' data-act='0'>in</span><span class='word' data-act='0'>the</span><span class='word' data-act='0'>middle</span><span class='word' data-act='0'>of</span><span class='word' data-act='0'>her</span><span class='word' data-act='0'>bedroom</span><span class='word' data-act='0'>.</span></div><div class='pairinfo'><span class='act'><strong>ACT</strong> <span class='word' data-act='4.21'>42.14</span></span> <strong>GT</strong> <span class='word contradiction'>contradiction</span> <strong>PRED</strong> <span class='word contradiction'>contradiction</span></div></div></li><li class='sentence list-group-item'><div class='pair'><div class='pre'><strong>Premise:</strong> <span class='word' data-act='0'>several</span><span class='word' data-act='0'>african</span><span class='word' data-act='0'>american</span><span class='word' data-act='0'>children</span><span class='word' data-act='0'>posing</span><span class='word' data-act='0'>for</span><span class='word' data-act='0'>the</span><span class='word' data-act='0'>camera</span><span class='word' data-act='0'>.</span></div><div class='hyp'><strong>Hypothesis:</strong> <span class='word' data-act='0'>three</span><span class='word' data-act='0'>adults</span><span class='word' data-act='0'>take</span><span class='word' data-act='0'>photos</span><span class='word' data-act='0'>in</span><span class='word' data-act='0'>london</span><span class='word' data-act='0'>at</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>pub</span><span class='word' data-act='0'>.</span></div><div class='pairinfo'><span class='act'><strong>ACT</strong> <span class='word' data-act='3.79'>37.91</span></span> <strong>GT</strong> <span class='word contradiction'>contradiction</span> <strong>PRED</strong> <span class='word contradiction'>contradiction</span></div></div></li><li class='sentence list-group-item'><div class='pair'><div class='pre'><strong>Premise:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>woman</span><span class='word' data-act='0'>dressed</span><span class='word' data-act='0'>as</span><span class='word' data-act='0'>snow</span><span class='word' data-act='0'>white</span><span class='word' data-act='0'>walks</span><span class='word' data-act='0'>with</span><span class='word' data-act='0'>other</span><span class='word' data-act='0'>girls</span><span class='word' data-act='0'>in</span><span class='word' data-act='0'>costume</span><span class='word' data-act='0'>down</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>street</span><span class='word' data-act='0'>.</span></div><div class='hyp'><strong>Hypothesis:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>lady</span><span class='word' data-act='0'>is</span><span class='word' data-act='0'>about</span><span class='word' data-act='0'>to</span><span class='word' data-act='0'>attend</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>halloween</span><span class='word' data-act='0'>party</span><span class='word' data-act='0'>.</span></div><div class='pairinfo'><span class='act'><strong>ACT</strong> <span class='word' data-act='3.58'>35.84</span></span> <strong>GT</strong> <span class='word neutral'>neutral</span> <strong>PRED</strong> <span class='word neutral'>neutral</span></div></div></li><li class='sentence list-group-item'><div class='pair'><div class='pre'><strong>Premise:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>group</span><span class='word' data-act='0'>of</span><span class='word' data-act='0'>people</span><span class='word' data-act='0'>playing</span><span class='word' data-act='0'>guitars</span><span class='word' data-act='0'>and</span><span class='word' data-act='0'>singing</span><span class='word' data-act='0'>.</span></div><div class='hyp'><strong>Hypothesis:</strong> <span class='word' data-act='0'>the</span><span class='word' data-act='0'>group</span><span class='word' data-act='0'>is</span><span class='word' data-act='0'>watching</span><span class='word' data-act='0'>television</span><span class='word' data-act='0'>and</span><span class='word' data-act='0'>waiting</span><span class='word' data-act='0'>for</span><span class='word' data-act='0'>their</span><span class='word' data-act='0'>lottery</span><span class='word' data-act='0'>numbers</span><span class='word' data-act='0'>to</span><span class='word' data-act='0'>come</span><span class='word' data-act='0'>up</span><span class='word' data-act='0'>.</span></div><div class='pairinfo'><span class='act'><strong>ACT</strong> <span class='word' data-act='3.58'>35.78</span></span> <strong>GT</strong> <span class='word contradiction'>contradiction</span> <strong>PRED</strong> <span class='word contradiction'>contradiction</span></div></div></li><li class='sentence list-group-item'><div class='pair'><div class='pre'><strong>Premise:</strong> <span class='word' data-act='0'>the</span><span class='word' data-act='0'>brown</span><span class='word' data-act='0'>and</span><span class='word' data-act='0'>white</span><span class='word' data-act='0'>dog</span><span class='word' data-act='0'>is</span><span class='word' data-act='0'>playing</span><span class='word' data-act='0'>in</span><span class='word' data-act='0'>the</span><span class='word' data-act='0'>snow</span><span class='word' data-act='0'>.</span></div><div class='hyp'><strong>Hypothesis:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>dog</span><span class='word' data-act='0'>chasing</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>squirrel</span><span class='word' data-act='0'>in</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>dry</span><span class='word' data-act='0'>desert</span><span class='word' data-act='0'>.</span></div><div class='pairinfo'><span class='act'><strong>ACT</strong> <span class='word' data-act='3.46'>34.63</span></span> <strong>GT</strong> <span class='word contradiction'>contradiction</span> <strong>PRED</strong> <span class='word contradiction'>contradiction</span></div></div></li></ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" id="a782-1-header">
+      <h2 class="mb-0">
+        <button class="btn btn-link" type="button" data-toggle="collapse" data-target="#a782-1">
+        Other examples of mask (SNLI)
+        </button>
+      </h2>
+    </div>
+
+    <div id="a782-1" class="collapse" data-parent="#a782-accordion">
+      <div class="card-body">
+          <ul class='list-group list-group-flush'><li class='sentence list-group-item'><div class='pair'><div class='pre'><strong>Premise:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>man</span><span class='word' data-act='0'>selling</span><span class='word' data-act='0'>donuts</span><span class='word' data-act='0'>to</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>customer</span><span class='word' data-act='0'>during</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>world</span><span class='word' data-act='0'>exhibition</span><span class='word' data-act='0'>event</span><span class='word' data-act='0'>held</span><span class='word' data-act='0'>in</span><span class='word' data-act='0'>the</span><span class='word' data-act='0'>city</span><span class='word' data-act='0'>of</span><span class='word' data-act='0'>angeles</span></div><div class='hyp'><strong>Hypothesis:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>woman</span><span class='word' data-act='0'>drinks</span><span class='word' data-act='0'>her</span><span class='word' data-act='0'>coffee</span><span class='word' data-act='0'>in</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>small</span><span class='word' data-act='0'>cafe</span><span class='word' data-act='0'>.</span></div><div class='pairinfo'><span class='act'><strong>ACT</strong> <span class='word' data-act='0.72'>7.19</span></span> <strong>GT</strong> <span class='word contradiction'>contradiction</span> <strong>PRED</strong> <span class='word contradiction'>contradiction</span></div></div></li><li class='sentence list-group-item'><div class='pair'><div class='pre'><strong>Premise:</strong> <span class='word' data-act='0'>under</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>blue</span><span class='word' data-act='0'>sky</span><span class='word' data-act='0'>with</span><span class='word' data-act='0'>white</span><span class='word' data-act='0'>clouds</span><span class='word' data-act='0'>,</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>child</span><span class='word' data-act='0'>reaches</span><span class='word' data-act='0'>up</span><span class='word' data-act='0'>to</span><span class='word' data-act='0'>touch</span><span class='word' data-act='0'>the</span><span class='word' data-act='0'>propeller</span><span class='word' data-act='0'>of</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>plane</span><span class='word' data-act='0'>standing</span><span class='word' data-act='0'>parked</span><span class='word' data-act='0'>on</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>field</span><span class='word' data-act='0'>of</span><span class='word' data-act='0'>grass</span><span class='word' data-act='0'>.</span></div><div class='hyp'><strong>Hypothesis:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>child</span><span class='word' data-act='0'>is</span><span class='word' data-act='0'>reaching</span><span class='word' data-act='0'>to</span><span class='word' data-act='0'>touch</span><span class='word' data-act='0'>the</span><span class='word' data-act='0'>propeller</span><span class='word' data-act='0'>out</span><span class='word' data-act='0'>of</span><span class='word' data-act='0'>curiosity</span><span class='word' data-act='0'>.</span></div><div class='pairinfo'><span class='act'><strong>ACT</strong> <span class='word' data-act='-1.00'>0.00</span></span> <strong>GT</strong> <span class='word neutral'>neutral</span> <strong>PRED</strong> <span class='word neutral'>neutral</span></div></div></li><li class='sentence list-group-item'><div class='pair'><div class='pre'><strong>Premise:</strong> <span class='word' data-act='0'>under</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>blue</span><span class='word' data-act='0'>sky</span><span class='word' data-act='0'>with</span><span class='word' data-act='0'>white</span><span class='word' data-act='0'>clouds</span><span class='word' data-act='0'>,</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>child</span><span class='word' data-act='0'>reaches</span><span class='word' data-act='0'>up</span><span class='word' data-act='0'>to</span><span class='word' data-act='0'>touch</span><span class='word' data-act='0'>the</span><span class='word' data-act='0'>propeller</span><span class='word' data-act='0'>of</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>plane</span><span class='word' data-act='0'>standing</span><span class='word' data-act='0'>parked</span><span class='word' data-act='0'>on</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>field</span><span class='word' data-act='0'>of</span><span class='word' data-act='0'>grass</span><span class='word' data-act='0'>.</span></div><div class='hyp'><strong>Hypothesis:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>child</span><span class='word' data-act='0'>is</span><span class='word' data-act='0'>playing</span><span class='word' data-act='0'>with</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>ball</span><span class='word' data-act='0'>.</span></div><div class='pairinfo'><span class='act'><strong>ACT</strong> <span class='word' data-act='0.07'>0.69</span></span> <strong>GT</strong> <span class='word contradiction'>contradiction</span> <strong>PRED</strong> <span class='word contradiction'>contradiction</span></div></div></li><li class='sentence list-group-item'><div class='pair'><div class='pre'><strong>Premise:</strong> <span class='word' data-act='0'>families</span><span class='word' data-act='0'>waiting</span><span class='word' data-act='0'>in</span><span class='word' data-act='0'>line</span><span class='word' data-act='0'>at</span><span class='word' data-act='0'>an</span><span class='word' data-act='0'>amusement</span><span class='word' data-act='0'>park</span><span class='word' data-act='0'>for</span><span class='word' data-act='0'>their</span><span class='word' data-act='0'>turn</span><span class='word' data-act='0'>to</span><span class='word' data-act='0'>ride</span><span class='word' data-act='0'>.</span></div><div class='hyp'><strong>Hypothesis:</strong> <span class='word' data-act='0'>people</span><span class='word' data-act='0'>are</span><span class='word' data-act='0'>waiting</span><span class='word' data-act='0'>in</span><span class='word' data-act='0'>line</span><span class='word' data-act='0'>at</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>restaurant</span><span class='word' data-act='0'>.</span></div><div class='pairinfo'><span class='act'><strong>ACT</strong> <span class='word' data-act='1.28'>12.78</span></span> <strong>GT</strong> <span class='word contradiction'>contradiction</span> <strong>PRED</strong> <span class='word contradiction'>contradiction</span></div></div></li><li class='sentence list-group-item'><div class='pair'><div class='pre'><strong>Premise:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>senior</span><span class='word' data-act='0'>is</span><span class='word' data-act='0'>waiting</span><span class='word' data-act='0'>at</span><span class='word' data-act='0'>the</span><span class='word' data-act='0'>window</span><span class='word' data-act='0'>of</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>restaurant</span><span class='word' data-act='0'>that</span><span class='word' data-act='0'>serves</span><span class='word' data-act='0'>sandwiches</span><span class='word' data-act='0'>.</span></div><div class='hyp'><strong>Hypothesis:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>man</span><span class='word' data-act='0'>is</span><span class='word' data-act='0'>waiting</span><span class='word' data-act='0'>in</span><span class='word' data-act='0'>line</span><span class='word' data-act='0'>for</span><span class='word' data-act='0'>the</span><span class='word' data-act='0'>bus</span><span class='word' data-act='0'>.</span></div><div class='pairinfo'><span class='act'><strong>ACT</strong> <span class='word' data-act='1.39'>13.89</span></span> <strong>GT</strong> <span class='word contradiction'>contradiction</span> <strong>PRED</strong> <span class='word contradiction'>contradiction</span></div></div></li></ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+    <div class="cm-section">
+    
+<div class="cm">
+<h5 class="text-muted cmtitle">SNLI (Acc: 0.77 Entropy: 1.05)</h5>
+<table class="table card-table cmtable">
+  <thead>
+    <tr>
+      <th scope="col"></th>
+      <th scope="col">PRED: entail</th>
+      <th scope="col">PRED: neutral</th>
+      <th scope="col">PRED: contra </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">GT: entail</th>
+      <td>251</td>
+      <td>54</td>
+      <td>20</td>
+    </tr>
+    <tr>
+      <th scope="row">GT: neutral</th>
+      <td>61</td>
+      <td>429</td>
+      <td>114</td>
+    </tr>
+    <tr>
+      <th scope="row">GT: contra</th>
+      <td>25</td>
+      <td>102</td>
+      <td>612</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+    </div>
+    
+  </div>
+</div>
+
+
+<div class="card unit" data-unit="979" data-iou="0.154" data-label="(((((NOT pre:tok:woman) AND hyp:tok:woman) AND pre:tok:man) AND (NOT hyp:tok:man)) OR hyp:tok:sing)" data-category="(((((NOT pre) AND hyp) AND pre) AND (NOT hyp)) OR hyp)" data-entail="-0.21396157145500183" data-neutral="-0.03354082629084587" data-contra="0.08300285041332245" data-snli-entropy="0.16276479441419958">
+  <div class="card-body">
+    <h5 class="card-title">Unit 979 (((((NOT pre:tok:woman) AND hyp:tok:woman) AND pre:tok:man) AND (NOT hyp:tok:man)) OR hyp:tok:sing)</h5>
+    <h6 class="card-subtitle mb-2 text-muted"><span class='category text-muted'>(((((NOT pre) AND hyp) AND pre) AND (NOT hyp)) OR hyp)</span> IoU: 0.154 Entail: <span class='word' data-act='-2.140'>-0.214</span> Neutral: <span class='word' data-act='-0.335'>-0.034</span> Contra: <span class='word' data-act='0.830'>0.083</span></h6>
+    
+<div class="accordion mb-2" id="a979-accordion">
+  <div class="card">
+    <div class="card-header" id="a979-0-header">
+      <h2 class="mb-0">
+        <button class="btn btn-link" type="button" data-toggle="collapse" data-target="#a979-0">
+        Highest Act (SNLI)
+        </button>
+      </h2>
+    </div>
+
+    <div id="a979-0" class="collapse" data-parent="#a979-accordion">
+      <div class="card-body">
+          <ul class='list-group list-group-flush'><li class='sentence list-group-item'><div class='pair'><div class='pre'><strong>Premise:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>boy</span><span class='word' data-act='0'>in</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>red</span><span class='word' data-act='0'>shirt</span><span class='word' data-act='0'>with</span><span class='word' data-act='0'>arms</span><span class='word' data-act='0'>outstretched</span><span class='word' data-act='0'>on</span><span class='word' data-act='0'>the</span><span class='word' data-act='0'>side</span><span class='word' data-act='0'>of</span><span class='word' data-act='0'>hill</span><span class='word' data-act='0'>.</span></div><div class='hyp'><strong>Hypothesis:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>girl</span><span class='word' data-act='0'>is</span><span class='word' data-act='0'>singing</span><span class='word' data-act='0'>on</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>hillside</span><span class='word' data-act='0'>.</span></div><div class='pairinfo'><span class='act'><strong>ACT</strong> <span class='word' data-act='1.62'>16.16</span></span> <strong>GT</strong> <span class='word contradiction'>contradiction</span> <strong>PRED</strong> <span class='word contradiction'>contradiction</span></div></div></li><li class='sentence list-group-item'><div class='pair'><div class='pre'><strong>Premise:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>man</span><span class='word' data-act='0'>with</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>blue</span><span class='word' data-act='0'>jacket</span><span class='word' data-act='0'>look</span><span class='word' data-act='0'>at</span><span class='word' data-act='0'>items</span><span class='word' data-act='0'>.</span></div><div class='hyp'><strong>Hypothesis:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>woman</span><span class='word' data-act='0'>shops</span><span class='word' data-act='0'>at</span><span class='word' data-act='0'>tiffany</span><span class='word' data-act='0'>&apos;s</span><span class='word' data-act='0'>.</span></div><div class='pairinfo'><span class='act'><strong>ACT</strong> <span class='word' data-act='1.36'>13.57</span></span> <strong>GT</strong> <span class='word contradiction'>contradiction</span> <strong>PRED</strong> <span class='word contradiction'>contradiction</span></div></div></li><li class='sentence list-group-item'><div class='pair'><div class='pre'><strong>Premise:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>man</span><span class='word' data-act='0'>wearing</span><span class='word' data-act='0'>shorts</span><span class='word' data-act='0'>is</span><span class='word' data-act='0'>playing</span><span class='word' data-act='0'>an</span><span class='word' data-act='0'>acoustic</span><span class='word' data-act='0'>guitar</span><span class='word' data-act='0'>while</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>person</span><span class='word' data-act='0'>in</span><span class='word' data-act='0'>the</span><span class='word' data-act='0'>background</span><span class='word' data-act='0'>looks</span><span class='word' data-act='0'>the</span><span class='word' data-act='0'>other</span><span class='word' data-act='0'>way</span><span class='word' data-act='0'>.</span></div><div class='hyp'><strong>Hypothesis:</strong> <span class='word' data-act='0'>two</span><span class='word' data-act='0'>women</span><span class='word' data-act='0'>sing</span><span class='word' data-act='0'>opera</span></div><div class='pairinfo'><span class='act'><strong>ACT</strong> <span class='word' data-act='1.35'>13.52</span></span> <strong>GT</strong> <span class='word contradiction'>contradiction</span> <strong>PRED</strong> <span class='word contradiction'>contradiction</span></div></div></li><li class='sentence list-group-item'><div class='pair'><div class='pre'><strong>Premise:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>man</span><span class='word' data-act='0'>wearing</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>green</span><span class='word' data-act='0'>shirt</span><span class='word' data-act='0'>and</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>leaf</span><span class='word' data-act='0'>on</span><span class='word' data-act='0'>his</span><span class='word' data-act='0'>head</span><span class='word' data-act='0'>,</span><span class='word' data-act='0'>runs</span><span class='word' data-act='0'>in</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>race</span><span class='word' data-act='0'>with</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>bottle</span><span class='word' data-act='0'>of</span><span class='word' data-act='0'>water</span><span class='word' data-act='0'>in</span><span class='word' data-act='0'>his</span><span class='word' data-act='0'>hand</span><span class='word' data-act='0'>and</span><span class='word' data-act='0'>his</span><span class='word' data-act='0'>eyes</span><span class='word' data-act='0'>closed</span><span class='word' data-act='0'>.</span></div><div class='hyp'><strong>Hypothesis:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>woman</span><span class='word' data-act='0'>is</span><span class='word' data-act='0'>eating</span><span class='word' data-act='0'>dinner</span></div><div class='pairinfo'><span class='act'><strong>ACT</strong> <span class='word' data-act='1.29'>12.92</span></span> <strong>GT</strong> <span class='word contradiction'>contradiction</span> <strong>PRED</strong> <span class='word contradiction'>contradiction</span></div></div></li><li class='sentence list-group-item'><div class='pair'><div class='pre'><strong>Premise:</strong> <span class='word' data-act='0'>ample</span><span class='word' data-act='0'>dark</span><span class='word' data-act='0'>-</span><span class='word' data-act='0'>skinned</span><span class='word' data-act='0'>man</span><span class='word' data-act='0'>looks</span><span class='word' data-act='0'>back</span><span class='word' data-act='0'>at</span><span class='word' data-act='0'>camera</span><span class='word' data-act='0'>from</span><span class='word' data-act='0'>behind</span><span class='word' data-act='0'>buffet</span><span class='word' data-act='0'>.</span></div><div class='hyp'><strong>Hypothesis:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>thin</span><span class='word' data-act='0'>woman</span><span class='word' data-act='0'>glares</span><span class='word' data-act='0'>at</span><span class='word' data-act='0'>you</span><span class='word' data-act='0'>over</span><span class='word' data-act='0'>her</span><span class='word' data-act='0'>salad</span><span class='word' data-act='0'>.</span></div><div class='pairinfo'><span class='act'><strong>ACT</strong> <span class='word' data-act='1.27'>12.66</span></span> <strong>GT</strong> <span class='word contradiction'>contradiction</span> <strong>PRED</strong> <span class='word contradiction'>contradiction</span></div></div></li></ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" id="a979-1-header">
+      <h2 class="mb-0">
+        <button class="btn btn-link" type="button" data-toggle="collapse" data-target="#a979-1">
+        Other examples of mask (SNLI)
+        </button>
+      </h2>
+    </div>
+
+    <div id="a979-1" class="collapse" data-parent="#a979-accordion">
+      <div class="card-body">
+          <ul class='list-group list-group-flush'><li class='sentence list-group-item'><div class='pair'><div class='pre'><strong>Premise:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>man</span><span class='word' data-act='0'>selling</span><span class='word' data-act='0'>donuts</span><span class='word' data-act='0'>to</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>customer</span><span class='word' data-act='0'>during</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>world</span><span class='word' data-act='0'>exhibition</span><span class='word' data-act='0'>event</span><span class='word' data-act='0'>held</span><span class='word' data-act='0'>in</span><span class='word' data-act='0'>the</span><span class='word' data-act='0'>city</span><span class='word' data-act='0'>of</span><span class='word' data-act='0'>angeles</span></div><div class='hyp'><strong>Hypothesis:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>woman</span><span class='word' data-act='0'>drinks</span><span class='word' data-act='0'>her</span><span class='word' data-act='0'>coffee</span><span class='word' data-act='0'>in</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>small</span><span class='word' data-act='0'>cafe</span><span class='word' data-act='0'>.</span></div><div class='pairinfo'><span class='act'><strong>ACT</strong> <span class='word' data-act='-1.00'>0.00</span></span> <strong>GT</strong> <span class='word contradiction'>contradiction</span> <strong>PRED</strong> <span class='word contradiction'>contradiction</span></div></div></li><li class='sentence list-group-item'><div class='pair'><div class='pre'><strong>Premise:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>young</span><span class='word' data-act='0'>man</span><span class='word' data-act='0'>in</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>white</span><span class='word' data-act='0'>and</span><span class='word' data-act='0'>pink</span><span class='word' data-act='0'>striped</span><span class='word' data-act='0'>shirt</span><span class='word' data-act='0'>is</span><span class='word' data-act='0'>riding</span><span class='word' data-act='0'>in</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>horse</span><span class='word' data-act='0'>and</span><span class='word' data-act='0'>buggy</span><span class='word' data-act='0'>down</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>paved</span><span class='word' data-act='0'>road</span><span class='word' data-act='0'>.</span></div><div class='hyp'><strong>Hypothesis:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>woman</span><span class='word' data-act='0'>is</span><span class='word' data-act='0'>riding</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>car</span></div><div class='pairinfo'><span class='act'><strong>ACT</strong> <span class='word' data-act='1.23'>12.28</span></span> <strong>GT</strong> <span class='word contradiction'>contradiction</span> <strong>PRED</strong> <span class='word contradiction'>contradiction</span></div></div></li><li class='sentence list-group-item'><div class='pair'><div class='pre'><strong>Premise:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>shirtless</span><span class='word' data-act='0'>man</span><span class='word' data-act='0'>wearing</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>black</span><span class='word' data-act='0'>hat</span><span class='word' data-act='0'>and</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>scarf</span><span class='word' data-act='0'>works</span><span class='word' data-act='0'>on</span><span class='word' data-act='0'>an</span><span class='word' data-act='0'>anvil</span><span class='word' data-act='0'>.</span></div><div class='hyp'><strong>Hypothesis:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>woman</span><span class='word' data-act='0'>falls</span><span class='word' data-act='0'>over</span><span class='word' data-act='0'>an</span><span class='word' data-act='0'>anvil</span><span class='word' data-act='0'>.</span></div><div class='pairinfo'><span class='act'><strong>ACT</strong> <span class='word' data-act='0.53'>5.33</span></span> <strong>GT</strong> <span class='word contradiction'>contradiction</span> <strong>PRED</strong> <span class='word contradiction'>contradiction</span></div></div></li><li class='sentence list-group-item'><div class='pair'><div class='pre'><strong>Premise:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>man</span><span class='word' data-act='0'>doing</span><span class='word' data-act='0'>maintenance</span><span class='word' data-act='0'>on</span><span class='word' data-act='0'>the</span><span class='word' data-act='0'>railroad</span><span class='word' data-act='0'>tracks</span></div><div class='hyp'><strong>Hypothesis:</strong> <span class='word' data-act='0'>there</span><span class='word' data-act='0'>is</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>woman</span><span class='word' data-act='0'>doing</span><span class='word' data-act='0'>work</span><span class='word' data-act='0'>on</span><span class='word' data-act='0'>the</span><span class='word' data-act='0'>railroad</span><span class='word' data-act='0'>tracks</span><span class='word' data-act='0'>.</span></div><div class='pairinfo'><span class='act'><strong>ACT</strong> <span class='word' data-act='-1.00'>0.00</span></span> <strong>GT</strong> <span class='word contradiction'>contradiction</span> <strong>PRED</strong> <span class='word contradiction'>contradiction</span></div></div></li><li class='sentence list-group-item'><div class='pair'><div class='pre'><strong>Premise:</strong> <span class='word' data-act='0'>an</span><span class='word' data-act='0'>older</span><span class='word' data-act='0'>man</span><span class='word' data-act='0'>sitting</span><span class='word' data-act='0'>on</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>stool</span><span class='word' data-act='0'>on</span><span class='word' data-act='0'>the</span><span class='word' data-act='0'>sidewalk</span><span class='word' data-act='0'>playing</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>violin</span><span class='word' data-act='0'>.</span></div><div class='hyp'><strong>Hypothesis:</strong> <span class='word' data-act='0'>a</span><span class='word' data-act='0'>woman</span><span class='word' data-act='0'>performs</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>comedy</span><span class='word' data-act='0'>routine</span><span class='word' data-act='0'>in</span><span class='word' data-act='0'>a</span><span class='word' data-act='0'>club</span><span class='word' data-act='0'>.</span></div><div class='pairinfo'><span class='act'><strong>ACT</strong> <span class='word' data-act='1.12'>11.22</span></span> <strong>GT</strong> <span class='word contradiction'>contradiction</span> <strong>PRED</strong> <span class='word contradiction'>contradiction</span></div></div></li></ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+    <div class="cm-section">
+    
+<div class="cm">
+<h5 class="text-muted cmtitle">SNLI (Acc: 0.98 Entropy: 0.16)</h5>
+<table class="table card-table cmtable">
+  <thead>
+    <tr>
+      <th scope="col"></th>
+      <th scope="col">PRED: entail</th>
+      <th scope="col">PRED: neutral</th>
+      <th scope="col">PRED: contra </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">GT: entail</th>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th scope="row">GT: neutral</th>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th scope="row">GT: contra</th>
+      <td>0</td>
+      <td>0</td>
+      <td>61</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+    </div>
+    
+  </div>
+</div>
+
+
+</div>
+<script>
+$(document).ready(function() {
+    $('.neuron').mouseover(function() {
+        var neuron = parseInt($(this).data('neuron'));
+        $('.word').each(function() {
+            var actn = 'act-' + neuron;
+            if ($(this).data(actn)) {
+                var val = parseFloat($(this).data(actn));
+                if (val > 0) {
+                    var alpha = Math.min(1.0, Math.max(0.0, val));
+                    var bg = 'rgba(0, 0, 255, ' + alpha + ')';
+                } else {
+                    var alpha = Math.min(1.0, Math.max(0.0, -val));
+                    var bg = 'rgba(255, 0, 0, ' + alpha + ')';
+                }
+                $(this).css('background-color', bg);
+            }
+        });
+    });
+    $('.word').each(function() {
+        if ($(this).data('act')) {
+            var val = parseFloat($(this).data('act'));
+            if (val > 0) {
+                var alpha = Math.min(1.0, Math.max(0.0, val));
+                var bg = 'rgba(0, 0, 255, ' + alpha + ')';
+            } else {
+                var alpha = Math.min(1.0, Math.max(0.0, -val));
+                var bg = 'rgba(255, 0, 0, ' + alpha + ')';
+            }
+            $(this).css('background-color', bg);
+        }
+    });
+    $('.sortby').click(function() {
+        if ($(this).hasClass('currentsort')) {
+            if ($(this).hasClass('sort-up')) {
+                // switch to negative sort
+                var dir = -1;
+                $(this).removeClass('sort-up');
+                $(this).addClass('sort-down');
+            } else {
+                // switch to positive sort
+                var dir = 1;
+                $(this).removeClass('sort-down');
+                $(this).addClass('sort-up');
+            }
+        } else {
+            // default to positive sort
+            var dir = 1;
+            $('.sortby').removeClass('currentsort');
+            $('.sortby').removeClass('sort-up');
+            $('.sortby').removeClass('sort-down');
+            $(this).addClass('currentsort');
+            $(this).addClass('sort-up');
+        }
+        var attr = $(this).data('sortby');
+        $('.card-deck-b .card.unit').sort(function(a, b) {
+            return dir * ($(a).data(attr) > $(b).data(attr) ? 1 : -1);
+        }).appendTo(".card-deck-b");
+    });
+    $('[data-toggle="tooltip"]').tooltip()
+});
+</script>
+
+</body>
+</html>

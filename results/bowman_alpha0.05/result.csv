@@ -1,0 +1,31 @@
+neuron,feature,category,category_fine,iou,feature_length,w_entail,w_neutral,w_contra
+2,pre:tok:in,pre,pre:tok,0.0,1,-0.028240746,-0.018325444,-0.01801046
+34,pre:tok:in,pre,pre:tok,0.0,1,-0.04518038,0.027971389,-0.00947782
+40,pre:tok:in,pre,pre:tok,0.0,1,0.01961592,0.07154612,-0.13169406
+75,pre:tok:in,pre,pre:tok,0.0,1,-0.0262356,0.0064998884,-0.0030897802
+175,pre:tok:in,pre,pre:tok,0.0,1,0.007010473,-0.0333985,0.0011862116
+269,pre:tok:in,pre,pre:tok,0.0,1,-0.032027118,-0.02202564,-8.9144574e-05
+281,pre:tok:in,pre,pre:tok,0.0,1,-0.009757218,-0.021517513,-0.0017034727
+307,pre:tok:in,pre,pre:tok,0.0,1,-0.07955517,0.029367004,-0.05080707
+401,pre:tok:in,pre,pre:tok,0.0,1,-0.027468929,-0.010657607,-0.045073006
+507,pre:tok:in,pre,pre:tok,0.0,1,-0.05200492,0.002468604,0.009874206
+509,pre:tok:in,pre,pre:tok,0.0,1,-0.009491831,0.016301647,-0.014467513
+550,pre:tok:in,pre,pre:tok,0.0,1,0.1099067,-0.114987254,-0.1524262
+565,((((hyp:tok:cafe OR pre:tok:grass) OR hyp:tok:video) AND (NOT oth:overlap:overlap75)) OR hyp:tok:bathtub),((((hyp OR pre) OR hyp) AND (NOT oth)) OR hyp),((((hyp:tok OR pre:tok) OR hyp:tok) AND (NOT oth:overlap)) OR hyp:tok),0.11538461538461539,6,-0.12915237,-0.050429206,0.039631687
+567,pre:tok:in,pre,pre:tok,0.0,1,-0.014813275,-0.030069351,-0.027470894
+611,pre:tok:in,pre,pre:tok,0.0,1,-0.043851234,-0.035083517,0.06597775
+634,pre:tok:in,pre,pre:tok,0.0,1,0.03287941,-0.008992802,-0.004779531
+639,pre:tok:in,pre,pre:tok,0.0,1,0.006802284,-0.0021243948,0.00021706126
+652,pre:tok:in,pre,pre:tok,0.0,1,-0.04575124,0.026982073,-0.021791767
+682,pre:tok:in,pre,pre:tok,0.0,1,-0.08172607,-0.05399468,0.03631081
+736,pre:tok:in,pre,pre:tok,0.0,1,-0.013333826,0.01922594,-0.030947477
+747,pre:tok:in,pre,pre:tok,0.0,1,-0.016761819,-0.0063884286,-0.009043682
+16,((((hyp:tok:for OR hyp:tok:to) OR hyp:tok:outdoors) AND (NOT pre:tok:to)) OR hyp:tok:tall),((((hyp OR hyp) OR hyp) AND (NOT pre)) OR hyp),((((hyp:tok OR hyp:tok) OR hyp:tok) AND (NOT pre:tok)) OR hyp:tok),0.11927877947295423,6,0.021715952,0.010245283,-0.042337667
+816,pre:tok:in,pre,pre:tok,0.0,1,-0.046678063,0.050160125,-0.03611402
+828,pre:tok:in,pre,pre:tok,0.0,1,0.00025244858,-0.00771923,0.013957895
+846,pre:tok:in,pre,pre:tok,0.0,1,-0.07224902,-0.022456758,0.054269828
+874,((((hyp:tok:human OR pre:tok:band) OR hyp:tok:someone) AND (NOT hyp:tag:in)) OR hyp:tok:vehicles),((((hyp OR pre) OR hyp) AND (NOT hyp)) OR hyp),((((hyp:tok OR pre:tok) OR hyp:tok) AND (NOT hyp:tag)) OR hyp:tok),0.09871244635193133,6,-0.024419269,-0.014899972,-0.09815312
+918,pre:tok:in,pre,pre:tok,0.0,1,-0.016080135,0.0043881503,-0.014686661
+948,pre:tok:in,pre,pre:tok,0.0,1,0.00048922043,0.0070871837,0.0005781525
+782,(((((NOT oth:overlap:overlap50) AND hyp:tag:in) AND hyp:tag:.) AND (NOT pre:tag:cc)) AND (NOT pre:tok:while)),(((((NOT oth) AND hyp) AND hyp) AND (NOT pre)) AND (NOT pre)),(((((NOT oth:overlap) AND hyp:tag) AND hyp:tag) AND (NOT pre:tag)) AND (NOT pre:tok)),0.1031031031031031,8,-0.06328294,0.024761885,0.027687976
+979,(((((NOT pre:tok:woman) AND hyp:tok:woman) AND pre:tok:man) AND (NOT hyp:tok:man)) OR hyp:tok:sing),(((((NOT pre) AND hyp) AND pre) AND (NOT hyp)) OR hyp),(((((NOT pre:tok) AND hyp:tok) AND pre:tok) AND (NOT hyp:tok)) OR hyp:tok),0.15428571428571428,7,-0.21396157,-0.033540826,0.08300285

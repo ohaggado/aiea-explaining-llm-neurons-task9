@@ -1,0 +1,24 @@
+{
+  "n_pairs": 10000,
+  "text_source": "HF stanfordnlp/snli validation (raw text, row-aligned)",
+  "hf_text_match": 1.0,
+  "hf_label_match": 1.0,
+  "model_dir": "/data/task9/qwen-snli-merged",
+  "layer": "model.layers.27.mlp (input to down_proj)",
+  "acts_shape": [
+    10000,
+    3072
+  ],
+  "weights_shape": [
+    3072,
+    3
+  ],
+  "dev_accuracy_labeled": 0.8898597845966267,
+  "n_labeled": 9842,
+  "act_stats": {
+    "mean": 0.25222715735435486,
+    "std": 10.867109298706055,
+    "frac_positive": 0.5064327473958333,
+    "frac_exactly_zero": 0.0005124674479166667
+  }
+}
